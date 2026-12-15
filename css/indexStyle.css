@@ -1,0 +1,63 @@
+/* Siguraduhing nakatago talaga ang may "hidden" */
+[hidden] { display: none !important; }
+
+/* Paper Texture Overlay */
+.bg-paper-texture {
+  background-color: #FDFBF7;
+  background-image: radial-gradient(#E8DFD1 0.75px, transparent 0.75px), radial-gradient(#E8DFD1 0.75px, #FDFBF7 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Metallic Gold Text Accent */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #B8860B 0%, #E6CA65 50%, #9A7B1C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Wax Seal Badge */
+.wax-seal {
+  background: radial-gradient(circle at 35% 35%, #a83220, #731e12 70%);
+  box-shadow: 0 4px 10px rgba(115, 30, 18, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.25);
+}
+
+/* Simulated Phone Screen Scrollbar */
+.phone-screen::-webkit-scrollbar {
+  width: 4px;
+}
+.phone-screen::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 4px;
+}
+
+/* Deckled Edge Visual Border */
+.deckle-border {
+  border: 1px solid #E5DCCB;
+  box-shadow: 0 10px 30px -10px rgba(28, 25, 23, 0.08);
+}
+
+/* ===== Copy protection: disable text selection & callouts ===== */
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Keep form fields usable so visitors can still type */
+input, textarea, select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+/* Hide content if someone tries to print / save as PDF */
+@media print {
+  body { display: none !important; }
+}
