@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&family=Lato:wght@300;400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        goldAccent: '#C59B4E',
+                        terracotta: {
+                            800: '#6E2508'
+                        },
+                        olive: {
+                            600: '#595E34',
+                            700: '#464B27'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel"', 'serif'],
+                        garamond: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+/* =============================================================
+   THEME COLORS — palitan lang ang mga kulay dito para magbago
+   ang buong invitation (cover, pages, buttons, overlays).
+   Gamitin ang hex colors (#rrggbb).
+   ============================================================= */
+:root{
+  --main:#839CA9;      /* pangunahing kulay: buttons, nav, text sa puting card */
+  --headingsColor:#536A78;       /* mas matingkad na accent: card headings */
+  --Ibabawlarawan:#1A252C;       /* pinakamadilim: background at tint sa ibabaw ng larawan */
+  --accent:#C7B299;      /* accent: guhit, border, ornament */
+  --accent2:#D8C8B4;      /* mas maliwanag na accent: headings at maliliit na text */
+  --accent-deep:#6E5D4F;  /* accent na madilim para sa puting card */
+  --PaperColor:#fbf6ec;      /* papel / puting card */
+  --ink:#2b2118;        /* kulay ng text sa puting card */
+}
+
+body{background-color: #2F241F;
+        background-image: radial-gradient(#483830 1px, transparent 1px);
+        background-size: 24px 24px;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;}
+body.envelope-locked{overflow: hidden !important;
+        height: 100vh !important;
+        touch-action: none;}
+.expired-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+      box-sizing: border-box;
+    }		
+		
+.envelope-stage{width: min(90vw, 420px);
+        aspect-ratio: 1 / 1;
+        height: auto;
+        position: relative;
+        display: block;
+        isolation: isolate;
+        overflow: visible;
+        margin: 0 auto;}
+.envelope-art{position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        user-select: none;
+        -webkit-user-drag: none;
+        pointer-events: none;
+        transition: opacity 850ms ease, transform 950ms cubic-bezier(.2,.75,.25,1);}
+.envelope-closed-art{opacity: 1;
+        z-index: 4;}
+.envelope-open-top{opacity: 0;
+        z-index: 1;
+        transform: none !important;
+        transition: opacity 850ms ease;}
+.rising-invitation{position: absolute;
+        z-index: 2; /* Nasa pagitan ng open-top flap (z-1) at front pocket (z-5) */
+        left: 50%;
+        top: 15%;
+        width: min(65%, 280px);
+        min-height: 220px;
+        padding: 16px 12px;
+        border: 1px solid color-mix(in srgb,var(--accent) 75%,transparent);
+        border-radius: 5px;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.95), transparent 72%),
+            linear-gradient(145deg, #fffefa 0%, #f7f0e5 100%);
+        box-shadow: none; /* Walang shadow habang nasa loob para hindi lumampas sa screen */
+        text-align: center;
+        opacity: 0;
+        
+        /* Simula: Naka-subsob nang sakto sa loob ng pocket */
+        transform: translate(-50%, 0%) scale(0.85);
+        transition: transform 1.2s cubic-bezier(.16,.82,.22,1), opacity 0.4s ease;
+        pointer-events: none;}
+.rising-invitation::before{content: "";
+        position: absolute;
+        inset: 6px;
+        border: 1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+        pointer-events: none;}
+.envelope-stage.is-opening .rising-invitation{opacity: 1;
+        transform: translate(-50%, -52%) scale(1);
+        box-shadow: 0 12px 28px rgba(48,30,20,.25);}
+.envelope-open-bottom{opacity: 0;
+        z-index: 5; /* Mas mataas kaysa sa rising-invitation para harangan ito sa unahan */
+        transform: none;
+        clip-path: inset(37.5% 0 0 0);
+        pointer-events: none;}
+.envelope-stage.is-opening .envelope-closed-art{opacity: 0;}
+.envelope-stage.is-opening .envelope-open-top{opacity: 1;
+        transform: none !important;}
+.envelope-stage.is-opening .envelope-open-bottom{opacity: 1;}
+.wax-click-target{position: absolute;
+        z-index: 6;
+        left: 50%;
+        top: 61%;
+        width: 70px;
+        height: 70px;
+        transform: translate(-50%, -50%);
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;}
+.wax-click-target:focus-visible{outline: 3px solid var(--accent2);
+        outline-offset: 5px;}
+.envelope-stage.is-opening .wax-click-target{opacity: 0;
+        pointer-events: none;}
+@media (max-width: 520px){
+  .envelope-stage{width: 92vw;}
+  .rising-invitation{width: 68%;
+            min-height: 200px;
+            padding: 14px 10px;
+            top: 15%;
+            transform: translate(-50%, 0%) scale(0.82);}
+  .envelope-stage.is-opening .rising-invitation{transform: translate(-50%, -46%) scale(0.98);}
+  .wax-click-target{width: 58px;
+            height: 58px;}
+}
+@media (max-height: 650px){
+  .rising-invitation{min-height: 180px;
+            padding: 10px 8px;}
+  .envelope-stage.is-opening .rising-invitation{transform: translate(-50%, -42%) scale(0.92);}
+}
+@media (prefers-reduced-motion: reduce){
+  .envelope-art, .rising-invitation{transition-duration: .01ms;}
+}
+body{background:radial-gradient(ellipse at 50% 0%,#5a4031 0%,#2F241F 55%,#1c130f 100%) fixed;}
+.text-xs{font-size:13px!important}
+.font-garamond.text-sm{font-size:16.5px!important}
+.font-garamond.text-base{font-size:18px!important}
+.text-stone-600{color:#524439!important}
+.text-stone-800{color:#2a1d16!important}
+h3.font-script{font-size:40px!important;color:var(--main)!important;text-shadow:0 1px 0 #fff,0 3px 8px color-mix(in srgb,var(--headingsColor) 20%,transparent);}
+.tick{animation:tick .45s ease;}
+@keyframes tick{40%{transform:scale(1.14);color:#fff}}
+a[href*="maps.google"]{background:linear-gradient(180deg,var(--headingsColor),var(--main))!important;color:var(--accent2)!important;border:1px solid var(--accent)!important;
+      font-size:12px!important;letter-spacing:.14em;box-shadow:0 3px 0 var(--Ibabawlarawan),0 12px 18px -8px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s;}
+a[href*="maps.google"]:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--Ibabawlarawan),0 16px 20px -8px rgba(0,0,0,.5);}
+a[href*="maps.google"]:active{transform:translateY(3px);box-shadow:0 0 0 var(--Ibabawlarawan);}
+#envelope-overlay>*{position:relative;z-index:1;}
+#envelope-overlay::before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(2px 2px at 14% 24%,rgba(255,222,150,.8),transparent 60%),radial-gradient(3px 3px at 80% 18%,rgba(255,222,150,.6),transparent 60%),
+      radial-gradient(2px 2px at 70% 76%,rgba(255,222,150,.7),transparent 60%),radial-gradient(2px 2px at 22% 82%,rgba(255,222,150,.55),transparent 60%),
+      radial-gradient(3px 3px at 90% 55%,rgba(255,222,150,.5),transparent 60%),radial-gradient(2px 2px at 8% 60%,rgba(255,222,150,.6),transparent 60%);
+      animation:dust 10s ease-in-out infinite alternate;}
+@keyframes dust{to{transform:translateY(-24px)}}
+#envelope-hint{font-size:12px!important;letter-spacing:.28em;animation:breathe 2.4s ease-in-out infinite;}
+@keyframes breathe{50%{opacity:.45}}
+.envelope-stage{filter:drop-shadow(0 28px 30px rgba(0,0,0,.55));}
+.envelope-stage:not(.is-opening){animation:envFloat 4.5s ease-in-out infinite;}
+@keyframes envFloat{50%{transform:translateY(-9px) rotate(-.6deg)}}
+.wax-click-target::before, .wax-click-target::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,214,140,.9);animation:waxPulse 2s ease-out infinite;}
+.wax-click-target::after{animation-delay:1s;}
+@keyframes waxPulse{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.rising-invitation{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.95),transparent 72%),linear-gradient(145deg,#fffefa,#f5ebdb)!important;}
+.rising-invitation h3.font-script{font-size:46px!important;}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;}
+.petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:150% 0 150% 0;opacity:.85;box-shadow:inset -2px -2px 3px rgba(0,0,0,.14);
+      animation:fall linear infinite;}
+@keyframes fall{0%{transform:translate3d(0,-6vh,0) rotate3d(.4,1,.3,0deg)}100%{transform:translate3d(var(--dx,40px),112vh,0) rotate3d(.4,1,.3,720deg)}}
+@media (prefers-reduced-motion:reduce){
+  .petal, .envelope-stage, #envelope-overlay::before, .wax-click-target::before, .wax-click-target::after{animation:none!important}
+}
+body{background: #f2e9dc; min-height:100vh;}
+*, *::before, *::after{box-sizing: border-box;}
+html, body{width: 100%; max-width: 100%; overflow-x: clip;}
+@media (max-width: 600px){
+  body{background: #f2e9dc;}
+  .envelope-stage{width: min(94vw, 420px);}
+}
+body{color: var(--ink);}
+html, body{height:100%;overflow:hidden!important;background:var(--Ibabawlarawan)}
+.pg{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(26px,4.2svh) 22px calc(84px + env(safe-area-inset-bottom));overflow:hidden;color:var(--PaperColor);text-align:center;
+  background:var(--tint),var(--bg) center/cover no-repeat,var(--Ibabawlarawan);font-family:Lato,sans-serif;font-weight:300;font-size:clamp(11px,1.75svh,15px)}
+.pg.on{display:flex;animation:pgIn .7s ease both}
+@keyframes pgIn{from{opacity:0}to{opacity:1}}
+.pg::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);pointer-events:none}
+.pg::after{content:"";position:absolute;inset:20px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);pointer-events:none}
+.pg-in{width:min(100%,540px);display:flex;flex-direction:column;align-items:center;gap:1.7svh;transform-origin:center;position:relative;z-index:1}
+.pg h1, .pg h2, .pg h3{font-family:"Cormorant Garamond",serif;font-weight:500;margin:0;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.pg h2{font-size:clamp(26px,5.2svh,42px);color:var(--accent2)}
+.pg h3{font-size:clamp(16px,2.7svh,22px);color:var(--headingsColor);letter-spacing:.04em}
+.pg p{margin:0;line-height:1.55}
+.script{font-family:"Pinyon Script",cursive!important;font-weight:400!important;line-height:1.05}
+.names{font-size:clamp(42px,9.6svh,82px);color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.amp{font-size:clamp(24px,4.6svh,38px);color:var(--accent);margin:-.4svh 0}
+.kick{font:500 clamp(8.5px,1.4svh,11px)/1.8 Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--accent2)}
+.serif-i{font:italic 400 clamp(15px,2.6svh,21px)/1.4 "Cormorant Garamond",serif;color:#f3ead7}
+.rule{width:64px;height:1px;background:var(--accent)}
+.orn{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:11px}
+.orn i{display:block;width:clamp(40px,12vw,72px);height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.orn i:last-child{transform:scaleX(-1)}
+.mono{width:clamp(48px,8svh,66px);aspect-ratio:1;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent2);font-size:clamp(20px,3.6svh,30px);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+.dateline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:100%;border-top:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 60%,transparent);padding:1.4svh 0}
+.dateline span{font:500 clamp(9px,1.5svh,12px) Montserrat,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--accent2)}
+.dateline b{font:500 clamp(40px,8svh,68px)/1 "Cormorant Garamond",serif;color:#fff}
+.hint{font:italic 400 clamp(12px,1.9svh,15px) "Cormorant Garamond",serif;color:rgba(243,234,215,.7);margin-top:.6svh}
+.card{background:rgba(251,246,236,.95);color:var(--ink);border:1px solid var(--accent);border-radius:4px;padding:2svh 18px;width:100%;box-shadow:0 18px 40px -18px rgba(0,0,0,.6),inset 0 0 0 4px rgba(251,246,236,.95),inset 0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.card p{color:#54402f}
+.card b{color:var(--main);font-weight:600;letter-spacing:.03em}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.cd div{border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);background:rgba(255,255,255,.07);backdrop-filter:blur(6px);padding:1.8svh 2px;border-radius:2px}
+.cd b{display:block;font:500 clamp(28px,6svh,46px)/1 "Cormorant Garamond",serif;color:#fff}
+.cd span{font:500 clamp(7px,1.25svh,9.5px) Montserrat,sans-serif;letter-spacing:.24em;color:var(--accent2)}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:1.2svh 22px;border-radius:2px;background:transparent;color:var(--main)!important;border:1px solid var(--accent);font:600 clamp(8.5px,1.4svh,11px) Montserrat,sans-serif;letter-spacing:.24em;text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--main);color:var(--PaperColor)!important;border-color:var(--main)}
+.ent{display:grid;grid-template-columns:1fr 1fr;gap:1.3svh 14px;width:100%;font:400 clamp(9.5px,1.6svh,13px)/1.45 Lato,sans-serif;letter-spacing:.08em}
+.ent h4{margin:0 0 .4svh;font:500 clamp(8px,1.3svh,10.5px) Montserrat,sans-serif;letter-spacing:.28em;color:var(--accent);text-transform:uppercase}
+.ent p{color:#fff}
+.span2{grid-column:1/-1}
+.sw{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sw i{display:block;width:clamp(30px,5.4svh,44px);height:clamp(30px,5.4svh,44px);border-radius:50%;border:1px solid var(--accent2);box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+.sw span{display:block;font:500 7px Montserrat;letter-spacing:.14em;margin-top:5px;color:var(--accent2)}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%}
+.gal img{grid-column:span 2;width:100%;height:clamp(90px,21svh,190px);object-fit:cover;border:1px solid var(--accent);padding:3px;background:var(--PaperColor);border-radius:2px;cursor:zoom-in}
+.gal img:nth-child(n+4){grid-column:span 3}
+.vid{width:min(100%,calc(44svh*1.78));aspect-ratio:16/9;border:1px solid var(--accent);padding:4px;background:var(--PaperColor)}
+.vid iframe{width:100%;height:100%;border:0;background-image: url("https://placehold.co/600x400?text=Your+Video+Link+Here");
+background-size: cover;
+    background-position: center;
+	
+}
+.frm{display:flex;flex-direction:column;gap:1.4svh;text-align:left;width:100%}
+.frm label{font:600 clamp(8.5px,1.4svh,10.5px) Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--main)}
+.frm input:not([type=radio]), .frm textarea{width:100%;padding:1.1svh 10px;border:0;border-bottom:1px solid var(--accent);background:transparent;font:16px "Cormorant Garamond",serif;color:var(--ink);outline:0}
+.frm textarea{resize:none;height:7svh;border:1px solid var(--accent)}
+.frm .opt{display:flex;gap:10px;align-items:center;padding:1.1svh 10px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);background:transparent;font:italic 500 clamp(13px,2.1svh,16px) "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:#3b2a20}
+.frm .opt:has(input:checked){background:color-mix(in srgb,var(--main) 8%,transparent);border-color:var(--main)}
+.frm input[type=radio]{accent-color:var(--main)}
+.frm button:disabled{opacity:.6;cursor:wait}
+.frm button{border:1px solid var(--accent);padding:1.5svh;background:var(--main);color:var(--accent2);font:600 11px Montserrat;letter-spacing:.3em;cursor:pointer}
+.tlx{display:grid;gap:1svh;width:100%}
+.tlx div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:baseline;text-align:left;border-bottom:1px dotted color-mix(in srgb,var(--accent) 35%,transparent);padding-bottom:.8svh}
+.tlx b{grid-row:span 2;font:600 clamp(10px,1.7svh,13px) Montserrat,sans-serif;letter-spacing:.14em;color:var(--accent2)}
+.tlx span{font:500 clamp(14px,2.3svh,18px) "Cormorant Garamond",serif;color:#fff}
+.tlx i{font:italic 400 clamp(11px,1.8svh,14px) "Cormorant Garamond",serif;color:rgba(251,246,236,.75)}
+.nav3{position:fixed;z-index:45;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px 10px;border-radius:999px;background:rgba(251,246,236,.94);border:1px solid var(--accent);box-shadow:0 12px 30px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+.nav3 button{width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--main);font-size:20px;cursor:pointer;flex:0 0 36px}
+.nav3 button:disabled{opacity:.25}
+.nav3 .mus{background:var(--main);color:var(--accent2);font-size:12px}
+.nav3 .lb{min-width:110px;text-align:center;font:500 8.5px/1.6 Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--main)}
+.prog3{position:fixed;z-index:44;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.15)}
+.prog3 span{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.lbx{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:color-mix(in srgb,var(--Ibabawlarawan) 96%,transparent)}
+.lbx.open{display:flex}
+.lbx img{max-width:92vw;max-height:84svh;border:1px solid var(--accent);padding:6px;background:var(--PaperColor)}
+.lbx button{position:absolute;color:var(--accent2);background:rgba(0,0,0,.35);border:1px solid var(--accent);border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer}
+@media(min-width:900px){
+  .pg-in{width:min(100%,600px)}
+  .pg::before{inset:22px}
+  .pg::after{inset:30px}
+}
+@media(max-width:380px){
+  .nav3 .lb{min-width:84px;font-size:7.5px}
+}
+.card .names{color:var(--main);text-shadow:none}
+.card .amp{color:var(--headingsColor)}
+.card .kick, .card .dateline span{color:var(--accent-deep)}
+.card .serif-i{color:#54402f}
+.card .dateline b{color:var(--main);text-shadow:none}
+@media(prefers-reduced-motion:reduce){
+  .pg.on{animation:none}
+}
+#envelope-overlay{background:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 72%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 48%,color-mix(in srgb,var(--Ibabawlarawan) 90%,transparent)),var(--bg) center/cover no-repeat,var(--Ibabawlarawan)!important;padding:max(24px,4svh) 20px!important;gap:1.2svh}
+#envelope-overlay::before{background:none!important;animation:none!important;inset:14px!important;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);z-index:0}
+#envelope-overlay::after{content:"";position:absolute;inset:20px;border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);pointer-events:none;z-index:0}
+#envelope-overlay .text-center{display:flex;flex-direction:column;align-items:center;gap:1.1svh;margin-bottom:.8svh!important}
+#envelope-overlay .text-center>*{margin:0!important;padding:0!important}
+#envelope-overlay p.font-cinzel{font:500 clamp(9px,1.5svh,11.5px)/1.8 Montserrat,sans-serif!important;letter-spacing:.34em!important;color:var(--accent2)!important}
+#envelope-overlay #envelope-hint{font:italic 400 clamp(14px,2.3svh,19px)/1.4 "Cormorant Garamond",serif!important;letter-spacing:.05em!important;text-transform:none!important;color:#f3ead7!important;animation:breathe 2.6s ease-in-out infinite}
+#envelope-overlay>p.font-garamond{font:italic 400 clamp(13px,2.1svh,17px) "Cormorant Garamond",serif!important;color:rgba(243,234,215,.75)!important}
+#envelope-overlay .envelope-stage{width:min(88vw,420px,42svh)!important;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+.rising-invitation h3.font-script{color:var(--main)!important;font-family:"Pinyon Script",cursive!important}
+.rising-invitation p.font-cinzel{color:var(--accent-deep)!important;letter-spacing:.3em!important}
+.rising-invitation span.inline-block{background:var(--main)!important;border:1px solid var(--accent);color:var(--accent2)!important;letter-spacing:.26em!important;border-radius:2px!important}
+.venue{display:flex;flex-direction:column;align-items:center;gap:1.1svh}
+.venue h3{color:#fff;font:500 clamp(19px,3.5svh,29px)/1.22 "Cormorant Garamond",serif;letter-spacing:.05em}
+.venue p:not(.kick){color:rgba(251,246,236,.82);letter-spacing:.06em}
+.btn.lt{color:var(--PaperColor)!important;border-color:var(--accent);margin-top:.6svh}
+.btn.lt:hover{background:var(--accent);color:var(--main)!important}
+.attire{display:grid;grid-template-columns:1fr 1px 1fr;gap:16px;width:100%;align-items:start}
+.attire .vl{align-self:stretch;background:linear-gradient(transparent,var(--accent),transparent)}
+.attire h3{color:#fff;font:500 clamp(19px,3.4svh,28px)/1.2 "Cormorant Garamond",serif;margin:.6svh 0 1svh}
+.attire p:not(.kick){color:rgba(251,246,236,.82);letter-spacing:.04em}
+.sw i{box-shadow:0 0 0 3px rgba(255,255,255,.1)}
+.sw{width:100%;justify-content:center;align-items:flex-start}
+.sw>div{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:clamp(52px,16vw,74px)}
+.sw i{margin:0 auto}
+.sw span{text-align:center;white-space:nowrap}
+#petals{opacity:.4}
+#envelope-overlay .envelope-stage{width:min(96vw,560px,60svh)!important;container-type:inline-size}
+#envelope-overlay .rising-invitation{width:64%!important;min-height:0!important;padding:4.2cqw 3cqw!important;border-radius:1cqw}
+#envelope-overlay .rising-invitation::before{inset:1.4cqw}
+#envelope-overlay .rising-invitation p.font-cinzel{font-size:2.3cqw!important;margin:0 0 2.4cqw!important;letter-spacing:.28em!important}
+#envelope-overlay .rising-invitation h3.font-script{font-size:8.4cqw!important;line-height:1.02!important;margin:0}
+#envelope-overlay .rising-invitation h3 span{font-size:5.6cqw!important;color:var(--accent)}
+#envelope-overlay .rising-invitation p.font-garamond{font-size:3.8cqw!important;margin:2.4cqw 0 0!important}
+#envelope-overlay .rising-invitation span.inline-block{font-size:2.2cqw!important;padding:1.2cqw 3.6cqw!important;margin-top:2.6cqw!important}
+.envelope-stage.is-opening .rising-invitation{transform:translate(-50%,-50%) scale(1)!important}
+
+.env-names{display:flex;align-items:baseline;justify-content:center;gap:.14em;white-space:nowrap;margin:0;
+  font:400 clamp(34px,min(11.5vw,7.6svh),70px)/1.05 "Pinyon Script",cursive;color:#fff7e6;
+  text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 28%,transparent),0 6px 26px color-mix(in srgb,var(--Ibabawlarawan) 75%,transparent),0 0 34px color-mix(in srgb,var(--accent) 30%,transparent)}
+.env-names span{font:italic 500 .74em "Cormorant Garamond",serif;color:var(--accent)}
+.env-rule{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:10px}
+.env-rule i{display:block;width:clamp(36px,10vw,64px);height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.env-rule i:last-child{transform:scaleX(-1)}
+</style>
+
+<style id="premium-3d">
+/* ===== PREMIUM 3D LAYER (added) — crisp text: hard extrusions, no glow-blur, tilt only on hover/touch ===== */
+:root{--foil:linear-gradient(135deg,#8a6a2f 0%,#f3dfa6 20%,#b48a3c 42%,#fff1c4 56%,#a07a32 76%,#e8d3a1 100%);
+--grain:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--mx:0;--my:0}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;z-index:28;pointer-events:none;box-shadow:inset 0 0 140px 10px rgba(0,0,0,.45)}
+body::after{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(520px circle at var(--lx,50%) var(--ly,22%),rgba(255,224,160,.11),transparent 65%)}
+/* floating accent frames (parallax depth) */
+.pg::before{translate:calc(var(--mx)*-7px) calc(var(--my)*-7px);transition:translate .3s ease-out;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.pg::after{translate:calc(var(--mx)*5px) calc(var(--my)*5px);transition:translate .3s ease-out}
+/* extruded lettering */
+.pg h1{text-shadow:0 1px 0 rgba(0,0,0,.5),0 2px 0 rgba(0,0,0,.35),0 3px 0 rgba(0,0,0,.25),0 9px 10px rgba(0,0,0,.35)}
+.pg h2{text-shadow:0 1px 0 #9b7a3a,0 2px 0 #6e5224,0 3px 0 #3d2a10,0 8px 8px rgba(0,0,0,.35)}
+.card .names,.card .dateline b{text-shadow:0 1px 0 #b99650,0 2px 0 #a68339,0 3px 0 #8a6a2f,0 9px 10px rgba(74,14,23,.2)}
+.card h3,.rising-invitation h3.font-script{text-shadow:0 1px 0 #fff,0 2px 0 rgba(185,150,80,.55)}
+.env-names{text-shadow:0 1px 0 #b8924a,0 2px 0 #8a6a2f,0 3px 0 #5c4520,0 4px 0 #3a2a12,0 14px 16px rgba(0,0,0,.5)}
+.venue h3,.attire h3,.tlx span,.ent p,.dateline b,.names{text-shadow:0 1px 0 rgba(0,0,0,.5),0 2px 0 rgba(0,0,0,.25)}
+.card .names{text-shadow:0 1px 0 #b99650,0 2px 0 #a68339,0 3px 0 #8a6a2f,0 9px 10px rgba(74,14,23,.2)}
+.cd b{text-shadow:0 1px 0 #d9bf7e,0 2px 0 #a68339,0 3px 0 #6b5223,0 8px 8px rgba(0,0,0,.4)}
+@keyframes tick{40%{color:#ffe9b0}}
+/* foil-framed PaperColor paper slab */
+.card{position:relative;border:2px solid transparent;border-radius:6px;
+background:var(--grain) padding-box,radial-gradient(120% 80% at 15% 0%,rgba(255,255,255,.95),transparent 55%) padding-box,linear-gradient(165deg,#fffaf0,#f6ecd9 55%,#ecdec2) padding-box,var(--foil) border-box;
+box-shadow:inset 0 0 0 4px rgba(251,246,236,.95),inset 0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent),0 1px 0 #d9bf7e,0 2px 0 #b99650,0 3px 0 #8f6f33,0 4px 0 #5c4520,0 26px 40px -16px rgba(0,0,0,.7);
+transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--sx,50%) var(--sy,0%),rgba(255,255,255,.6),rgba(255,255,255,0) 55%)}
+.card.tilting::after{opacity:1}
+.card .mono{color:var(--main);border:1px solid var(--accent-deep);background:radial-gradient(circle at 30% 25%,#fff,#f3e6c8 60%,#e2cd98);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(138,106,47,.35),0 0 0 4px rgba(207,174,111,.2),0 3px 0 #8a6a2f,0 10px 14px -4px rgba(74,14,23,.4)}
+/* glass-bevel countdown tiles */
+.cd div{border-radius:4px;transition:transform .35s cubic-bezier(.2,.8,.2,1);background:linear-gradient(165deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(0,0,0,.15));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.4),0 1px 0 #b99650,0 2px 0 #8a6a2f,0 3px 0 #5c4520,0 16px 22px -10px rgba(0,0,0,.65)}
+/* photos, video, swatches */
+.gal img,.vid{border-radius:3px;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 0 #d9bf7e,0 2px 0 #b99650,0 3px 0 #6b5223,0 14px 20px -8px rgba(0,0,0,.7)}
+.sw i{transition:transform .3s;box-shadow:inset 0 2px 3px rgba(255,255,255,.45),inset 0 -3px 4px rgba(0,0,0,.3),0 3px 0 rgba(0,0,0,.35),0 8px 10px -4px rgba(0,0,0,.5)}
+/* pressable buttons + form */
+.frm button{background:linear-gradient(180deg,var(--headingsColor),var(--main));border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 var(--Ibabawlarawan),0 14px 18px -8px rgba(0,0,0,.55);transition:transform .15s,box-shadow .15s}
+.frm button:hover:not(:disabled){transform:translateY(-1px)}
+.frm button:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--Ibabawlarawan)}
+.frm .opt{border-radius:3px;box-shadow:inset 0 1px 2px rgba(74,14,23,.14)}
+.frm input:focus:not([type=radio]){border-bottom-color:var(--main);box-shadow:0 1px 0 var(--main)}
+/* floating nav slab */
+.nav3{background:linear-gradient(180deg,#fffaf0,#efe3cb);box-shadow:inset 0 1px 0 #fff,0 3px 0 #8a6a2f,0 5px 0 #5c4520,0 18px 30px -8px rgba(0,0,0,.55)}
+.nav3 button{background:linear-gradient(180deg,#fff,#f0e4cc);box-shadow:0 2px 0 var(--accent-deep),0 5px 8px rgba(0,0,0,.2);transition:transform .12s,box-shadow .12s}
+.nav3 .mus{background:linear-gradient(180deg,var(--headingsColor),var(--main))}
+.nav3 button:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 var(--accent-deep)}
+.prog3 span{background:linear-gradient(90deg,#8a6a2f,#f3dfa6,#cfae6f);box-shadow:0 0 10px rgba(232,211,161,.7)}
+.lbx img{box-shadow:0 2px 0 #b99650,0 4px 0 #6b5223,0 30px 60px rgba(0,0,0,.7)}
+.rule{background:linear-gradient(90deg,transparent,var(--accent2),transparent)}
+/* envelope: real perspective, lit halo, shadow only on the artwork (never on text) */
+#envelope-overlay{perspective:1400px;perspective-origin:50% 40%}
+#envelope-overlay .envelope-stage{filter:none;transition:rotate .25s ease-out}
+#envelope-overlay .envelope-stage::before{content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(232,196,120,.28),transparent 70%)}
+#envelope-overlay .envelope-closed-art,#envelope-overlay .envelope-open-top{filter:drop-shadow(0 20px 18px rgba(0,0,0,.5))}
+#petals{opacity:.55}
+/* 3D entrance — ends at transform:none so text rests perfectly sharp */
+@keyframes rise3d{from{opacity:0;transform:perspective(1000px) translate3d(0,26px,-80px) rotateX(16deg)}to{opacity:1;transform:perspective(1000px) translate3d(0,0,0) rotateX(0)}}
+@media (prefers-reduced-motion:no-preference){
+.pg.on .pg-in>*{animation:rise3d .95s cubic-bezier(.2,.75,.25,1) backwards}
+.pg.on .pg-in>*:nth-child(2){animation-delay:.08s}.pg.on .pg-in>*:nth-child(3){animation-delay:.16s}.pg.on .pg-in>*:nth-child(4){animation-delay:.24s}.pg.on .pg-in>*:nth-child(5){animation-delay:.32s}.pg.on .pg-in>*:nth-child(6){animation-delay:.4s}.pg.on .pg-in>*:nth-child(n+7){animation-delay:.48s}}
+@media (prefers-reduced-motion:reduce){.pg::before,.pg::after,.card,.cd div,.gal img,.vid{transition:none}}
+</style>
+<style id="flat-text">
+/* Flat, clean text — removes the stacked 3D extrusion */
+.pg h1,.pg h2,.venue h3,.attire h3,.tlx span,.ent p,.dateline b,.names,.cd b,.env-names{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.card .names,.card .dateline b,.card h3,.rising-invitation h3.font-script{text-shadow:none}
+.env-names{text-shadow:0 2px 6px rgba(0,0,0,.4)}
+</style>
+<style id="clean-buttons">
+/* =========================================================
+   CLEAN BUTTON SYSTEM
+   Consistent sizing, alignment, focus states and icon spacing
+   ========================================================= */
+button,
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.btn {
+  justify-content: center;
+  min-height: 42px;
+  gap: 10px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.btn i,
+.frm button i {
+  font-size: 1em;
+  line-height: 1;
+}
+
+.frm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  width: 100%;
+  border-radius: 3px;
+  line-height: 1.2;
+}
+
+.nav3 {
+  gap: 10px;
+}
+
+.nav3 button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.nav3 button i {
+  font-size: 13px;
+}
+
+.nav3 .mus i {
+  font-size: 12px;
+}
+
+.lbx button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.lbx button i {
+  font-size: 17px;
+}
+
+button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--accent2);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .nav3 button:hover:not(:disabled),
+  .lbx button:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 380px) {
+  .nav3 {
+    gap: 7px;
+    padding: 6px 8px;
+  }
+  .nav3 button {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+}
+
+
+/* === TRANSPARENT PHOTO-REVEAL CARDS ===
+   Keeps the classic PaperColor/accent wedding look while letting page photos show through. */
+.card {
+  background: rgba(251, 246, 236, 0.28) !important;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(251, 246, 236, 0.16) !important;
+  border: 1px solid rgba(201, 166, 95, 0.82);
+}
+
+/* Light translucent surface for card content without hiding the photo */
+.card p {
+  color: #3b2a20;
+}
+
+.card b {
+  color: #4a0e17;
+}
+
+/* Keep the text crisp against varied photo backgrounds */
+.card,
+.card p,
+.card b,
+.card h1,
+.card h2,
+.card h3,
+.card span {
+  text-shadow: 0 1px 2px rgba(251, 246, 236, 0.38);
+}
+
+@media (max-width: 600px) {
+  .card {
+    background: rgba(251, 246, 236, 0.34) !important;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+}
+
+</style>
+
+<style id="no-cards-readable-text">
+/* Remove the card panels completely; keep their layout containers only. */
+.pg .card,
+.pg .card:hover,
+.pg .card.tilting {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding: 0 !important;
+  color: #fff8e9 !important;
+  transform: none !important;
+  transition: none !important;
+}
+.pg .card::before,
+.pg .card::after { content: none !important; display: none !important; }
+
+/* A consistent dark photo wash keeps text legible even when page photos change. */
+.pg {
+  background:
+    linear-gradient(180deg, rgba(18, 5, 8, .76), rgba(24, 7, 11, .70) 48%, rgba(12, 4, 7, .82)),
+    var(--bg) center / cover no-repeat,
+    #16070a !important;
+}
+
+/* High-contrast typography on every image, without text panels. */
+.pg .card,
+.pg .card p,
+.pg .card span,
+.pg .card small,
+.pg .card label,
+.pg .card .serif-i,
+.pg .card .hint,
+.pg .card .kick,
+.pg .card .dateline span {
+  color: #fff8e9 !important;
+  text-shadow: 0 2px 5px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.8) !important;
+}
+.pg .card h1,
+.pg .card h2,
+.pg .card h3,
+.pg .card b,
+.pg .card .names,
+.pg .card .dateline b {
+  color: #f7dfaa !important;
+  text-shadow: 0 2px 5px rgba(0,0,0,.98), 0 0 14px rgba(0,0,0,.85) !important;
+}
+.pg .card .amp { color: #f0c978 !important; }
+
+/* Keep standalone countdown tiles and controls distinct; they are not content cards. */
+.pg .cd > div {
+  background: rgba(15, 5, 8, .38) !important;
+  border-color: rgba(232, 211, 161, .78) !important;
+}
+
+/* Remove pointer tilt/highlight behavior from former card panels. */
+.pg .card { --sx: 50%; --sy: 50%; }
+</style>
+
+
+<style id="rsvp-readable-fix">
+/* RSVP: readable form surface and reliable text entry */
+.pg[data-title="RSVP"] .frm {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 24px) !important;
+  border: 1px solid rgba(207,174,111,.9) !important;
+  border-radius: 8px !important;
+  background: rgba(251,246,236,.97) !important;
+  color: #2b2118 !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.35) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.pg[data-title="RSVP"] .frm label:not(.opt) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #4a0e17 !important;
+  font: 600 10px/1.4 Montserrat, sans-serif !important;
+  letter-spacing: .12em;
+}
+.pg[data-title="RSVP"] .frm input:not([type="radio"]),
+.pg[data-title="RSVP"] .frm textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #c9ad78 !important;
+  border-radius: 4px;
+  outline: none;
+  background: #fffdf8 !important;
+  color: #241912 !important;
+  -webkit-text-fill-color: #241912 !important;
+  caret-color: #7a1c2c;
+  font: 16px/1.45 "Cormorant Garamond", serif !important;
+  letter-spacing: .01em;
+  text-align: left;
+  opacity: 1 !important;
+  box-shadow: inset 0 1px 2px rgba(43,33,24,.06);
+}
+.pg[data-title="RSVP"] .frm input::placeholder,
+.pg[data-title="RSVP"] .frm textarea::placeholder {
+  color: #8b8175 !important;
+  -webkit-text-fill-color: #8b8175 !important;
+  opacity: 1;
+}
+.pg[data-title="RSVP"] .frm input:not([type="radio"]):focus,
+.pg[data-title="RSVP"] .frm textarea:focus {
+  border-color: #7a1c2c !important;
+  box-shadow: 0 0 0 3px rgba(122,28,44,.12);
+  background: #fff !important;
+}
+.pg[data-title="RSVP"] .frm textarea {
+  min-height: 90px;
+  height: 90px;
+  resize: vertical;
+}
+.pg[data-title="RSVP"] .frm .opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid #d7c39c;
+  border-radius: 4px;
+  background: #fffdf8 !important;
+  color: #3b2a20 !important;
+  font: 500 15px/1.35 "Cormorant Garamond", serif !important;
+  letter-spacing: 0;
+}
+.pg[data-title="RSVP"] .frm .opt input[type="radio"] {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #7a1c2c;
+}
+.pg[data-title="RSVP"] #rsvpFeedback {
+  color: #8c1d2c !important;
+  text-shadow: none !important;
+  font: 600 12px/1.4 Montserrat, sans-serif;
+}
+.pg[data-title="RSVP"] .frm button {
+  min-height: 48px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+</style>
+
+
+
+
+
+<style id="rsvp-frame-fix">
+/* RSVP: the accent double border now lives INSIDE the scrolling content,
+   so it stretches with the form instead of staying screen-height. */
+.pg[data-title="RSVP"]{
+  box-sizing:border-box !important;
+  justify-content:flex-start !important;
+  align-items:stretch !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch;
+  padding:14px 14px calc(88px + env(safe-area-inset-bottom)) !important;
+}
+.pg[data-title="RSVP"]::before,
+.pg[data-title="RSVP"]::after{display:none !important}
+
+.pg[data-title="RSVP"] .pg-in{
+  position:relative;
+  box-sizing:border-box !important;
+  flex:0 0 auto;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  min-height:100%;
+  margin:0 !important;
+  padding:38px max(22px, calc((100% - 520px) / 2)) 38px !important;
+  gap:14px !important;
+  justify-content:center;
+  transform:none !important;
+  border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+  box-shadow:0 0 0 1px rgba(0,0,0,.25);
+}
+.pg[data-title="RSVP"] .pg-in::before{
+  content:"";position:absolute;inset:6px;pointer-events:none;
+  border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);
+}
+@media(min-width:900px){
+  .pg[data-title="RSVP"]{padding:22px 22px calc(92px + env(safe-area-inset-bottom)) !important}
+  .pg[data-title="RSVP"] .pg-in::before{inset:8px}
+}
+
+/* heading */
+.pg[data-title="RSVP"] h2.script{font-size:clamp(46px,9vw,66px) !important;line-height:1;color:var(--accent2)}
+.pg[data-title="RSVP"] .kick{letter-spacing:.26em;font-size:10px;text-align:center;line-height:1.7}
+.pg[data-title="RSVP"] .kick + .kick{margin-top:-8px;opacity:.85}
+
+/* form card */
+.pg[data-title="RSVP"] .frm{
+  box-sizing:border-box !important;
+  width:100% !important;max-width:100% !important;min-width:0 !important;
+  margin:8px auto 0 !important;
+  display:grid !important;
+  grid-template-columns:1fr 1fr;
+  gap:14px !important;
+  padding:clamp(18px,4.5vw,28px) !important;
+  border:1px solid var(--accent) !important;
+  border-radius:6px !important;
+  background:rgba(251,246,236,.97) !important;
+  box-shadow:0 20px 44px -16px rgba(0,0,0,.65),
+             inset 0 0 0 4px rgba(251,246,236,.97),
+             inset 0 0 0 5px color-mix(in srgb,var(--accent) 40%,transparent) !important;
+}
+.pg[data-title="RSVP"] .frm *,
+.pg[data-title="RSVP"] .frm *::before,
+.pg[data-title="RSVP"] .frm *::after{box-sizing:border-box}
+.pg[data-title="RSVP"] .frm > *{grid-column:1 / -1}
+.pg[data-title="RSVP"] .frm > .opt{grid-column:auto}
+@media(max-width:480px){
+  .pg[data-title="RSVP"] .frm > .opt{grid-column:1 / -1}
+}
+
+/* no leftover text glow/shadow on form text */
+.pg[data-title="RSVP"] .frm,
+.pg[data-title="RSVP"] .frm *{text-shadow:none !important}
+
+/* options */
+.pg[data-title="RSVP"] .frm .opt{
+  cursor:pointer;
+  border-radius:6px;
+  border:1px solid #d7c39c;
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+.pg[data-title="RSVP"] .frm .opt:hover{border-color:var(--headingsColor)}
+.pg[data-title="RSVP"] .frm .opt:has(input:checked){
+  background:color-mix(in srgb,var(--headingsColor) 9%,#fffdf8) !important;
+  border-color:var(--headingsColor);
+  box-shadow:inset 0 0 0 1px var(--headingsColor);
+  color:var(--main) !important;
+}
+
+/* fields */
+.pg[data-title="RSVP"] .frm input:not([type="radio"]),
+.pg[data-title="RSVP"] .frm textarea{border-radius:6px}
+
+/* button */
+.pg[data-title="RSVP"] .frm button{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;border-radius:6px;cursor:pointer;
+  background:linear-gradient(180deg,var(--headingsColor),var(--main)) !important;
+  color:var(--accent2) !important;
+  border:1px solid var(--accent) !important;
+  letter-spacing:.3em;
+  box-shadow:0 3px 0 var(--Ibabawlarawan),0 14px 20px -10px rgba(0,0,0,.55);
+  transition:transform .15s,box-shadow .15s;
+}
+.pg[data-title="RSVP"] .frm button:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--Ibabawlarawan),0 18px 22px -10px rgba(0,0,0,.55)}
+.pg[data-title="RSVP"] .frm button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--Ibabawlarawan)}
+
+/* RSVP success message: dark, readable text on the cream card */
+.pg[data-title="RSVP"] .frm .rsvp-done{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 6px;text-align:center}
+.pg[data-title="RSVP"] .frm .rsvp-done i{font-size:38px;color:var(--accent-deep) !important}
+.pg[data-title="RSVP"] .frm .rsvp-done h2{font-family:"Pinyon Script",cursive !important;font-weight:400 !important;font-size:clamp(44px,10vw,60px) !important;line-height:1.1;color:var(--main) !important;text-shadow:none !important;margin:0}
+.pg[data-title="RSVP"] .frm .rsvp-done p{font:italic 500 20px/1.5 "Cormorant Garamond",serif !important;color:#2b2118 !important;text-shadow:none !important;margin:0;max-width:320px}
+</style>
+
+
+<style id="horizontal-envelope-centering-fix">
+/* Center the envelope horizontally only; keep the original vertical layout. */
+#envelope-overlay {
+  align-items: center !important;
+}
+#envelope-overlay .envelope-stage {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  translate: none !important;
+  align-self: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: calc(100vw - 32px) !important;
+  box-sizing: border-box !important;
+}
+</style>
+
+
+<style id="dusty-blue-theme">
+/* =========================================================
+   CLIENT COLOR SETTINGS
+   Edit ONLY the values in :root to retheme this invitation.
+   The two incomplete colors supplied were normalized:
+   #F4EBD -> #F4EBDD | #89A2B -> #89A2B0.
+   ========================================================= */
+ :root {
+  /* ===== EDIT THESE 5 COLORS FOR EACH CLIENT ===== */
+  --client-background: #F4EBDD; /* Primary background */
+  --client-surface:    #E3DBD5; /* Secondary cards / soft sections */
+  --client-button:     #A36243; /* Buttons, highlights, accents */
+  --client-border:     #89A2B0; /* Subtle borders, tags, secondary icons */
+  --client-text:       #2B5368; /* Primary dark text */
+
+  /* ===== AUTOMATIC THEME MAPPING — usually leave these alone ===== */
+  --main: var(--client-button);
+  --headingsColor: var(--client-text);
+  --Ibabawlarawan: var(--client-text);
+  --accent: var(--client-border);
+  --accent2: var(--client-surface);
+  --accent-deep: var(--client-text);
+  --PaperColor: var(--client-background);
+  --ink: var(--client-text);
+
+  /* Font roles: change these to update groups of text consistently */
+  --text-primary: var(--client-text);
+  --text-on-dark: var(--client-background);
+  --text-muted: color-mix(in srgb, var(--client-background) 82%, transparent);
+  --text-highlight: var(--client-surface);
+  --text-button: var(--client-background);
+
+  --foil: linear-gradient(135deg,
+    #89A2B0 0%, #E3DBD5 20%, #AABBC5 42%,
+    #F4EBDD 56%, #718D9D 76%, #D4DDE1 100%);
+}
+/* Deep blue-charcoal atmosphere, with a soft stone texture */
+html, body {
+  background: var(--Ibabawlarawan) !important;
+  color: var(--PaperColor);
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--client-text) 82%, var(--client-border)) 0%, var(--client-text) 58%, color-mix(in srgb, var(--client-text) 82%, black) 100%) fixed !important;
+}
+body::before {
+  box-shadow: inset 0 0 140px 10px rgba(5, 12, 16, .42) !important;
+}
+body::after {
+  background: radial-gradient(520px circle at var(--lx,50%) var(--ly,22%),
+    color-mix(in srgb, var(--accent2) 13%, transparent), transparent 65%) !important;
+}
+
+/* Invitation pages: keep the original photo visible under a light blue-stone tint */
+.pg {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--client-text) 24%, transparent) 0%,
+      color-mix(in srgb, var(--client-border) 10%, transparent) 48%,
+      color-mix(in srgb, var(--client-text) 30%, transparent) 100%),
+    var(--bg) center / cover no-repeat,
+    var(--Ibabawlarawan) !important;
+  background-blend-mode: normal;
+}
+.pg::before, .pg-in {
+  border-color: color-mix(in srgb, var(--accent) 58%, transparent);
+}
+.pg::after {
+  border-color: color-mix(in srgb, var(--accent2) 25%, transparent);
+}
+.pg h2, .pg[data-title="RSVP"] h2.script {
+  color: var(--accent2) !important;
+}
+.pg h3, .venue h3, .attire h3 {
+  color: var(--text-on-dark);
+}
+.names, .dateline b {
+  color: var(--PaperColor);
+}
+.kick, .dateline span, .cd span, .ent h4 {
+  color: var(--accent2) !important;
+}
+.serif-i, .hint, .tlx i {
+  color: color-mix(in srgb, var(--PaperColor) 82%, transparent) !important;
+}
+.rule, .orn, .amp, .mono {
+  color: var(--accent2);
+}
+.rule {
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) !important;
+}
+.orn i {
+  background: linear-gradient(90deg, transparent, var(--accent)) !important;
+}
+.dateline {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* Keep the transparent-photo look, but make its text readable */
+.pg .card,
+.pg .card:hover,
+.pg .card.tilting {
+  color: var(--PaperColor) !important;
+}
+.pg .card p, .pg .card span, .pg .card small,
+.pg .card label, .pg .card .serif-i,
+.pg .card .hint, .pg .card .kick,
+.pg .card .dateline span {
+  color: var(--text-on-dark) !important;
+  text-shadow: 0 2px 5px rgba(8, 16, 20, .92),
+               0 0 12px rgba(8, 16, 20, .72) !important;
+}
+.pg .card h1, .pg .card h2, .pg .card h3,
+.pg .card b, .pg .card .names, .pg .card .dateline b {
+  color: var(--accent2) !important;
+  text-shadow: 0 2px 5px rgba(8, 16, 20, .95),
+               0 0 14px rgba(8, 16, 20, .78) !important;
+}
+.pg .card .amp { color: var(--accent) !important; }
+
+/* Paper details, borders and decorative elements */
+.card {
+  border-color: var(--accent) !important;
+}
+.card .mono {
+  color: var(--headingsColor) !important;
+  border-color: var(--accent-deep) !important;
+  background: radial-gradient(circle at 30% 25%, #fffdf8, var(--PaperColor) 62%, #e5d8c7) !important;
+}
+.cd > div {
+  border-color: color-mix(in srgb, var(--accent) 82%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28),
+    0 1px 0 #B49D83, 0 2px 0 #806D5B,
+    0 16px 22px -10px rgba(0,0,0,.58) !important;
+}
+.cd b { color: var(--PaperColor); }
+
+/* Buttons and links */
+.btn {
+  color: var(--PaperColor) !important;
+  border-color: var(--accent) !important;
+  background: linear-gradient(180deg, var(--headingsColor), var(--main)) !important;
+  box-shadow: 0 3px 0 var(--Ibabawlarawan),
+    0 10px 18px -8px rgba(0,0,0,.45);
+}
+.btn:hover {
+  color: var(--ink) !important;
+  background: var(--accent2) !important;
+  border-color: var(--accent2) !important;
+}
+.btn.lt {
+  color: var(--PaperColor) !important;
+  background: transparent !important;
+}
+.btn.lt:hover {
+  color: var(--ink) !important;
+  background: var(--accent2) !important;
+}
+a[href*="maps.google"] {
+  background: linear-gradient(180deg, var(--headingsColor), var(--main)) !important;
+  color: var(--PaperColor) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Navigation bar */
+.nav3 {
+  background: linear-gradient(180deg, var(--client-background), var(--client-surface)) !important;
+  border-color: var(--accent) !important;
+  box-shadow: inset 0 1px 0 #fff,
+    0 3px 0 var(--client-border), 0 5px 0 var(--client-text),
+    0 18px 30px -8px rgba(0,0,0,.52) !important;
+}
+.nav3 button {
+  color: var(--headingsColor) !important;
+  border-color: var(--accent) !important;
+  background: linear-gradient(180deg, var(--client-background), var(--client-surface)) !important;
+  box-shadow: 0 2px 0 var(--accent-deep), 0 5px 8px rgba(0,0,0,.16);
+}
+.nav3 .mus {
+  color: var(--PaperColor) !important;
+  background: linear-gradient(180deg, var(--headingsColor), var(--main)) !important;
+}
+.nav3 .lb { color: var(--headingsColor) !important; }
+.prog3 { background: rgba(216,200,180,.2) !important; }
+.prog3 span {
+  background: linear-gradient(90deg, var(--headingsColor), var(--main), var(--accent2)) !important;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent2) 55%, transparent) !important;
+}
+
+/* Envelope overlay and invitation card */
+#envelope-overlay {
+  background:
+    linear-gradient(180deg,
+      rgba(26, 37, 44, .38) 0%,
+      rgba(83, 106, 120, .18) 48%,
+      rgba(26, 37, 44, .46) 100%),
+    var(--bg) center/cover no-repeat,
+    var(--Ibabawlarawan) !important;
+  background-blend-mode: normal;
+}
+#envelope-overlay::before,
+#envelope-overlay::after {
+  border-color: color-mix(in srgb, var(--accent) 58%, transparent) !important;
+}
+#envelope-overlay p.font-cinzel { color: var(--accent2) !important; }
+#envelope-overlay #envelope-hint { color: var(--PaperColor) !important; }
+#envelope-overlay > p.font-garamond {
+  color: color-mix(in srgb, var(--PaperColor) 82%, transparent) !important;
+}
+.rising-invitation {
+  border-color: var(--accent) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.96), transparent 72%),
+    linear-gradient(145deg, #FFFCF6 0%, var(--PaperColor) 100%) !important;
+}
+.rising-invitation::before { border-color: color-mix(in srgb, var(--accent) 55%, transparent) !important; }
+.rising-invitation h3.font-script { color: var(--headingsColor) !important; }
+.rising-invitation p.font-cinzel { color: var(--accent-deep) !important; }
+.rising-invitation span.inline-block {
+  color: var(--PaperColor) !important;
+  background: var(--headingsColor) !important;
+  border-color: var(--accent) !important;
+}
+.env-names { color: var(--text-on-dark) !important; }
+.env-names span { color: var(--accent2) !important; }
+.env-rule, .env-rule i { color: var(--accent2) !important; }
+.env-rule i { background: linear-gradient(90deg, transparent, var(--accent)) !important; }
+.wax-click-target::before, .wax-click-target::after {
+  border-color: color-mix(in srgb, var(--accent2) 90%, white) !important;
+}
+
+/* RSVP form: warm paper surface with slate-blue controls */
+.pg[data-title="RSVP"] .pg-in {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent) !important;
+}
+.pg[data-title="RSVP"] .pg-in::before {
+  border-color: color-mix(in srgb, var(--accent2) 30%, transparent) !important;
+}
+.pg[data-title="RSVP"] .frm {
+  background: var(--PaperColor) !important;
+  border-color: var(--accent) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 20px 44px -16px rgba(0,0,0,.5),
+    inset 0 0 0 4px rgba(251,246,236,.95),
+    inset 0 0 0 5px color-mix(in srgb, var(--accent) 38%, transparent) !important;
+}
+.pg[data-title="RSVP"] .frm label:not(.opt) {
+  color: var(--headingsColor) !important;
+}
+.pg[data-title="RSVP"] .frm input:not([type="radio"]),
+.pg[data-title="RSVP"] .frm textarea {
+  border-color: var(--client-border) !important;
+  background: var(--client-background) !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--headingsColor) !important;
+}
+.pg[data-title="RSVP"] .frm input::placeholder,
+.pg[data-title="RSVP"] .frm textarea::placeholder {
+  color: color-mix(in srgb, var(--client-text) 55%, var(--client-background)) !important;
+  -webkit-text-fill-color: color-mix(in srgb, var(--client-text) 55%, var(--client-background)) !important;
+}
+.pg[data-title="RSVP"] .frm input:not([type="radio"]):focus,
+.pg[data-title="RSVP"] .frm textarea:focus {
+  border-color: var(--headingsColor) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--main) 22%, transparent) !important;
+}
+.pg[data-title="RSVP"] .frm .opt {
+  color: var(--ink) !important;
+  border-color: color-mix(in srgb, var(--accent) 78%, white) !important;
+  background: var(--client-background) !important;
+}
+.pg[data-title="RSVP"] .frm .opt:has(input:checked) {
+  color: var(--headingsColor) !important;
+  border-color: var(--headingsColor) !important;
+  background: color-mix(in srgb, var(--client-border) 18%, var(--client-background)) !important;
+}
+.pg[data-title="RSVP"] .frm input[type="radio"] { accent-color: var(--headingsColor) !important; }
+.pg[data-title="RSVP"] .frm button {
+  color: var(--PaperColor) !important;
+  background: linear-gradient(180deg, var(--headingsColor), var(--main)) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 3px 0 var(--Ibabawlarawan), 0 14px 20px -10px rgba(0,0,0,.48) !important;
+}
+.pg[data-title="RSVP"] .frm button:hover {
+  background: linear-gradient(180deg, var(--main), var(--headingsColor)) !important;
+}
+.pg[data-title="RSVP"] #rsvpFeedback { color: var(--headingsColor) !important; }
+.pg[data-title="RSVP"] .frm .rsvp-done h2 { color: var(--headingsColor) !important; }
+.pg[data-title="RSVP"] .frm .rsvp-done p { color: var(--ink) !important; }
+
+/* Gallery frames, lightbox and falling petals */
+.gal img, .vid, .lbx img {
+  border-color: var(--accent) !important;
+  background: var(--PaperColor) !important;
+}
+.lbx { background: color-mix(in srgb, var(--Ibabawlarawan) 96%, transparent) !important; }
+.lbx button {
+  color: var(--PaperColor) !important;
+  border-color: var(--accent) !important;
+}
+.petal {
+  background: linear-gradient(135deg, var(--client-surface), var(--client-border)) !important;
+}
+
+/* Replace remaining legacy wine/gold accents in small components */
+.text-stone-600 { color: var(--accent-deep) !important; }
+.text-stone-800 { color: var(--ink) !important; }
+h3.font-script { color: var(--headingsColor) !important; }
+.tick { animation: tick .45s ease; }
+@keyframes tick { 40% { transform: scale(1.14); color: var(--accent2); } }
+
+/* ===== CENTRAL FONT-COLOR CONTROL =====
+   Change --text-primary / --text-on-dark / --text-muted above.
+   This keeps text colors consistent without hunting through the CSS. */
+body { color: var(--text-primary); }
+.pg h3, .venue h3, .attire h3 { color: var(--text-on-dark) !important; }
+.pg .card p, .pg .card span, .pg .card small,
+.pg .card label, .pg .card .serif-i, .pg .card .hint,
+.pg .card .kick, .pg .card .dateline span {
+  color: var(--text-on-dark) !important;
+}
+.pg .card h1, .pg .card h2, .pg .card h3,
+.pg .card b, .pg .card .names, .pg .card .dateline b {
+  color: var(--text-highlight) !important;
+}
+.pg[data-title="RSVP"] .frm,
+.pg[data-title="RSVP"] .frm input:not([type="radio"]),
+.pg[data-title="RSVP"] .frm textarea,
+.pg[data-title="RSVP"] .frm .opt,
+.pg[data-title="RSVP"] .frm .rsvp-done p {
+  color: var(--text-primary) !important;
+  -webkit-text-fill-color: var(--text-primary);
+}
+.pg[data-title="RSVP"] .frm label:not(.opt),
+.pg[data-title="RSVP"] #rsvpFeedback,
+.pg[data-title="RSVP"] .frm .rsvp-done h2 {
+  color: var(--text-primary) !important;
+}
+</style>
+</head>
+<body class="font-sans antialiased text-stone-800 envelope-locked">
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="uhaw.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ENVELOPE OVERLAY -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 transition-opacity duration-1000" style="background: radial-gradient(circle at 50% 38%, #5a4031 0%, #3b2a22 58%, #241914 100%);">
+        <div class="text-center text-white mb-2 space-y-1">
+            <p class="font-cinzel text-xs tracking-[0.3em] uppercase text-amber-200">Cordially Invited</p>
+            <div class="env-rule" aria-hidden="true"><i></i>✦<i></i></div>
+            <h2 class="env-names">Richard <span>&amp;</span> Lucy</h2>
+            <p class="font-cinzel text-xs tracking-[0.3em] uppercase text-amber-200">Lopez – Gomez Nuptials</p>
+            <p id="envelope-hint" class="text-[11px] tracking-widest uppercase text-stone-300 pt-2 font-cinzel">Tap the wax seal to open</p>
+        </div>
+
+        <div id="envelope-stage" class="envelope-stage">
+            <!-- Closed envelope: shown before the seal is clicked -->
+            <img class="envelope-art envelope-closed-art" src="dusty-blue-seal1.webp" alt="Complete watercolor envelope with wax seal">
+
+            <!-- Open envelope is built from two aligned pieces of the supplied artwork.
+                 Both use the same square canvas so their edges stay connected. -->
+            <img class="envelope-art envelope-open-top" src="dusty-blue-seal2.webp" alt="Upper flap of the opened envelope">
+            <div class="rising-invitation">
+                <p class="font-cinzel text-terracotta-800 text-[10px] tracking-[0.25em] uppercase mb-5">Wedding Invitation</p>
+                <h3 class="font-script text-5xl text-olive-600 leading-tight">Richard<br><span class="text-3xl">&amp;</span><br>Lucy</h3>
+                <p class="font-garamond text-stone-600 text-base italic mt-5">December 19, 2026</p>
+                <span class="inline-block mt-6 px-5 py-2 bg-olive-600 text-white text-[10px] font-cinzel tracking-wider rounded-full uppercase shadow-sm">You're Invited</span>
+            </div>
+            <img class="envelope-art envelope-open-bottom" src="dusty-blue-seal3.webp" alt="Lower envelope with side folds and wax seal">
+            <button type="button" class="wax-click-target" aria-label="Open the wedding invitation" onclick="openEnvelope()"></button>
+        </div>
+        <p class="font-garamond italic text-sm text-stone-300 mt-1">A little envelope, a lifetime of love.</p>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-olive-700 text-white px-6 py-3 rounded-xl shadow-2xl transition-all duration-500 opacity-0 pointer-events-none text-xs font-cinzel flex items-center space-x-2">
+        <i class="fas fa-check-circle text-accentAccent"></i>
+        <span>Thank you! Your RSVP has been received.</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        function openEnvelope() {
+            const stage = document.getElementById('envelope-stage');
+            const overlay = document.getElementById('envelope-overlay');
+            const hint = document.getElementById('envelope-hint');
+            const music = document.getElementById('bg-music');
+
+            if (!stage || stage.classList.contains('is-opening')) return;
+
+            stage.classList.add('is-opening');
+            if (hint) hint.textContent = 'Opening your invitation...';
+
+            if (music) {
+                music.volume = 0.6;
+                music.play().then(() => {
+                    updatePlayerUI(true);
+                }).catch((err) => {
+                    console.log('Autoplay fallback:', err);
+                });
+            }
+
+            // Let the invitation rise into view before revealing the full page.
+            setTimeout(() => {
+                if (overlay) {
+                    overlay.classList.add('opacity-0', 'pointer-events-none');
+                }
+                document.body.classList.remove('envelope-locked');
+            }, 2400);
+
+            setTimeout(() => {
+                if (overlay) overlay.style.display = 'none';
+            }, 3450);
+        }
+
+        function togglePlayMusic() {
+            const music = document.getElementById('bg-music');
+            if (!music) return;
+
+            if (music.paused) {
+                music.play().then(() => {
+                    updatePlayerUI(true);
+                });
+            } else {
+                music.pause();
+                updatePlayerUI(false);
+            }
+        }
+
+        function updatePlayerUI(isPlaying) {
+            const icon = document.getElementById('player-play-icon');
+            if (icon) {
+                icon.className = isPlaying ? 'fas fa-pause text-lg' : 'fas fa-play text-lg ml-0.5';
+            }
+        }
+
+        const targetDate = new Date(2026, 11, 19, 10, 0, 0).getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => { const e = document.getElementById(id); if (e) e.innerText = '00'; });
+                return;
+            }
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                const d = document.getElementById('cd-days');
+                const h = document.getElementById('cd-hours');
+                const m = document.getElementById('cd-mins');
+                const s = document.getElementById('cd-secs');
+
+                if (d) d.innerText = days.toString();
+                if (h) h.innerText = hours.toString().padStart(2, '0');
+                if (m) m.innerText = mins.toString().padStart(2, '0');
+                if (s) s.innerText = secs.toString().padStart(2, '0');
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc5kBF0gPhggyUi8eYvPzEwrxv3CIO5WJ2ZJinECBtBGcp4IQ/formResponse";
+        let rsvpBusy = false;
+
+        async function submitRSVP(event) {
+            event.preventDefault();
+            if (rsvpBusy) return;
+            const form = event.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const fb = document.getElementById('rsvpFeedback');
+            const guests = Number(form.elements['entry.1843798017'].value);
+            if (!Number.isInteger(guests) || guests < 1 || guests > 5) {
+                fb.textContent = 'Please enter the number of guest.';
+                fb.style.display = 'block';
+                return;
+            }
+            rsvpBusy = true;
+            btn.disabled = true;
+            btn.textContent = 'SENDING…';
+            fb.style.display = 'none';
+            try {
+                const body = new URLSearchParams();
+                new FormData(form).forEach((value, key) => body.append(key, String(value)));
+                await fetch(GOOGLE_FORM_URL, { method: 'POST', mode: 'no-cors', body });
+                form.innerHTML = '<div class="rsvp-done"><i class="fa-regular fa-circle-check" aria-hidden="true"></i><h2 class="script">RSVP Sent!</h2><p>Thank you for responding. We look forward to celebrating with you!</p></div>';
+                const toast = document.getElementById('toast');
+                if (toast) {
+                    toast.classList.remove('opacity-0', 'pointer-events-none');
+                    toast.classList.add('opacity-100');
+                    setTimeout(() => {
+                        toast.classList.remove('opacity-100');
+                        toast.classList.add('opacity-0', 'pointer-events-none');
+                    }, 4000);
+                }
+            } catch (err) {
+                rsvpBusy = false;
+                btn.disabled = false;
+                btn.textContent = 'SEND MY RSVP';
+                fb.textContent = 'Unable to send right now. Please check your connection and try again.';
+                fb.style.display = 'block';
+            }
+        }
+    </script>
+
+    <div id="petals" aria-hidden="true"></div>
+    <script>
+    (function(){
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* falling petals */
+      const box = document.getElementById('petals');
+      const colors = ['#f0b8a0','#f7dcc4','#e6c177','#e9a384','#fbeedd','#c9a074'];
+      const n = window.innerWidth < 520 ? 12 : 20;
+      if (box && !reduce) for (let i=0;i<n;i++){
+        const p=document.createElement('span'); p.className='petal';
+        p.style.left=(Math.random()*100)+'vw';
+        p.style.background='linear-gradient(135deg,'+colors[i%colors.length]+',#fff6e8)';
+        p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+        p.style.animationDuration=(9+Math.random()*10)+'s';
+        p.style.animationDelay=(-Math.random()*18)+'s';
+        const sz=.7+Math.random()*.8; p.style.width=(12*sz)+'px'; p.style.height=(16*sz)+'px';
+        box.appendChild(p);
+      }
+      /* tick on the seconds tile */
+      const sec=document.getElementById('cd-secs');
+      if(sec && !reduce) new MutationObserver(()=>{ sec.classList.remove('tick'); void sec.offsetWidth; sec.classList.add('tick'); }).observe(sec,{childList:true,characterData:true,subtree:true});
+    })();
+    </script>
+
+<!-- =====================================================
+     WEDDING CONTENT — EDIT NAMES, DETAILS AND TEXT HERE
+     CSS controls appearance. JavaScript below only handles interactions.
+====================================================== -->
+<!-- =========================================================
+     BACKGROUND PHOTOS — IKAW ANG MAGLALAGAY NG PICTURE
+     Ilagay ang mga larawan sa folder na "images" katabi ng HTML file.
+     Palitan lang ang filename sa data-bg ng bawat page kung iba ang pangalan.
+     Recommended: JPG/WEBP, portrait or landscape; CSS uses cover crop.
+     Page backgrounds are listed on each <article class="pg"> below.
+     Envelope background: images/envelope-background.jpg
+========================================================= -->
+<main id="invitation-pages">
+  
+
+  <article class="pg" data-title="The Invitation" data-bg="https://eventnest.ph/assets/images/blog/the-complete-guide-to-interfaith-marriage-in-the-philippines-legal-religious-and-cultural-everything-you-need-to-know1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:1.4svh;padding:2.6svh 20px">
+        <div class="mono"><span class="script">L&amp;G</span></div>
+		<p class="kick">Together with their parents</p>
+        <p class="serif-i">request the honor of your presence at the celebration of their holy matrimony</p>
+        <h1 class="script names">Richard</h1><div class="script amp">&amp;</div><h1 class="script names">Lucy</h1>
+        <p class="kick">Mr. Richard A. Lopez · Ms. Lucy B. Gomez</p>
+        <div class="dateline"><span>Saturday</span><b>19</b><span>December 2026</span></div>
+        <p class="kick">10:00 in the morning · La Trinidad, Benguet</p>
+      </div>
+      <div class="cd"><div><b id="cd-days">0</b><span>DAYS</span></div><div><b id="cd-hours">00</b><span>HOURS</span></div><div><b id="cd-mins">00</b><span>MINUTES</span></div><div><b id="cd-secs">00</b><span>SECONDS</span></div></div>
+      <p class="hint">Tap › to continue</p>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Ceremony &amp; Reception" data-bg="https://eventnest.ph/assets/images/blog/the-filipino-couples-guide-to-celebrating-wedding-anniversaries-from-milestone-years-to-meaningful-traditions1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 80%,transparent),color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent) 50%,color-mix(in srgb,var(--Ibabawlarawan) 92%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(36px,7svh,58px)">Ceremony &amp; Reception</h2><div class="orn" aria-hidden="true"><i></i>✦<i></i></div>
+      <div class="venue"><p class="kick">The Ceremony · 10:00 AM</p><h3>St. Paul Church</h3><p>Camp Dangwa, La Trinidad, Benguet</p><a class="btn lt" target="_blank" rel="noopener" href="https://maps.google.com/?q=St.+Paul+Church+Camp+Dangwa+La+Trinidad+Benguet">VIEW ON MAP</a></div>
+      <div class="venue"><p class="kick">The Reception · Banquet Follows</p><h3>BSU Closed Gymnasium</h3><p>La Trinidad, Benguet</p><a class="btn lt" target="_blank" rel="noopener" href="https://maps.google.com/?q=BSU+Closed+Gymnasium+La+Trinidad+Benguet">VIEW ON MAP</a></div>
+      <div class="rule"></div><p class="kick">Wedding Day Timeline</p>
+      <div class="tlx"><div><b>10:00 AM</b><span>Sacred Nuptial Mass</span><i>Exchange of Vows at St. Paul Church</i></div><div><b>12:00 PM</b><span>Grand Banquet Feast</span><i>Welcome Dinner at BSU Closed Gym</i></div><div><b>1:30 PM</b><span>Toast &amp; Celebration Program</span><i>Speeches, Cake Cutting &amp; Festivities</i></div></div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Reception Details" data-bg="https://eventnest.ph/assets/images/blog/hiring-wedding-musicians-in-the-philippines1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 80%,transparent),color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent) 50%,color-mix(in srgb,var(--Ibabawlarawan) 92%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">Reception Details</h2><div class="orn" aria-hidden="true"><i></i>✦<i></i></div>
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:1.2svh;padding:2.6svh 20px">
+        <p class="kick">Banquet &amp; Celebration</p><h3>BSU Closed Gymnasium</h3><p>La Trinidad, Benguet</p>
+        <p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.6svh,21px)">Formal reception, dinner, and social program will follow immediately after the ceremony.</p>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:1.2svh;padding:2.6svh 20px">
+        <p class="kick">Important Reminder</p>
+        <p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.6svh,21px)">Please present your boarding clearance (RSVP confirmation) at the reception entrance.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Dress Code &amp; Motif" data-bg="https://eventnest.ph/assets/images/blog/choosing-a-wedding-preparation-venue-in-the-philippines1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 80%,transparent),color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent) 50%,color-mix(in srgb,var(--Ibabawlarawan) 92%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(42px,8.4svh,68px)">Dress Code</h2>
+      <p class="serif-i" style="max-width:30em">We would love to see our family and friends in beautiful colors that complement our special day.</p>
+      <div class="orn" aria-hidden="true"><i></i>✦<i></i></div>
+      <div class="attire"><div><p class="kick">Gentlemen</p><h3>Barong Tagalog<br>Formal Suit</h3><p>Paired with black slacks.</p></div><i class="vl"></i><div><p class="kick">Ladies</p><h3>Filipiniana<br>Modern Gown</h3><p>Long evening dress is welcome.</p></div></div>
+      <div class="orn" aria-hidden="true"><i></i>✦<i></i></div><p class="kick">Color Palette Motif</p>
+      <div class="sw"><div><i style="background:#800020"></i><span>BURGUNDY</span></div><div><i style="background:#d4af37"></i><span>GOLD</span></div>
+	  <div><i style="background:#f7e7ce"></i><span>CHAMPAGNE</span></div>
+	  </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="The Entourage" data-bg="https://eventnest.ph/assets/images/blog/the-complete-filipino-debut-guide-how-to-plan-an-unforgettable-18th-birthday-celebration1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">The Entourage</h2>
+      <div class="ent">
+        <div><h4>Parents of the Groom</h4><p>MR. MARK ANTHONY LOPEZ</p><p>MRS. LEONORA MERCEDEZ LOPEZ</p></div>
+        <div><h4>Parents of the Bride</h4><p>MR. ROBIN BOBET GOMEZ</p><p>MRS. SARAH G. GOMEZ</p></div>
+        <div><h4>Groom’s Grandparents</h4><p>MR. MARGARITO LOPEZ &amp; MRS. PAULA LOPEZ</p><p>MR. ROSARIO MERCEDEZ &amp; MRS. MARISOL MERCEDEZ</p></div>
+        <div><h4>Bride’s Grandparents</h4><p>MR. RANDY GOMEZ &amp; MRS. LYCKA GOMEZ</p><p>MR. GABRIEL GERONIMO &amp; MRS. SARAH GERONIMO</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Bridal Party" data-bg="https://eventnest.ph/assets/images/blog/filipino-wedding-entourage-roles-order-of-march-and-modern-etiquette1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">The Bridal Party</h2>
+      <div class="ent">
+        <div><h4>Best Man</h4><p>DANIEL JOSEPH REYES</p></div><div><h4>Maid of Honor</h4><p>CAMILLE ANNE SANTOS</p></div>
+        <div><h4>Groomsmen</h4><p>PAOLO VILLANUEVA</p><p>MIGUEL AQUINO</p><p>JOAQUIN DIZON</p><p>RAMON BAUTISTA</p></div>
+        <div><h4>Bridesmaids</h4><p>ISABEL RAMOS</p><p>KATRINA MENDOZA</p><p>ANDREA NAVARRO</p><p>PATRICIA SORIANO</p></div>
+        <div class="span2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div><h4>Ring Bearer</h4><p>LANCE GABRIEL LOPEZ</p></div><div><h4>Coin Bearer</h4><p>ETHAN GOMEZ</p></div><div><h4>Bible Bearer</h4><p>NATHAN LOPEZ</p></div></div>
+        <div class="span2"><div><h4>Flower Girls</h4><p>SOFIA GOMEZ · AVA LOPEZ · CHLOE REYES</p></div></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Sponsors" data-bg="https://eventnest.ph/assets/images/blog/tinghun-the-complete-guide-to-the-traditional-filipino-engagement-ceremony1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">With Our Gratitude</h2>
+      <div class="ent">
+        <h4 class="span2" style="text-align:center">Principal Sponsors</h4>
+        <p>MR. ANTONIO DELA ROSA</p><p>MRS. CORAZON DELA ROSA</p>
+		<p>MR. FERNANDO ALCANTARA</p><p>MRS. LOURDES ALCANTARA</p>
+		<p>MR. RICARDO PASCUAL</p><p>MRS. TERESITA PASCUAL</p>
+		<p>MR. EDUARDO MANALO</p><p>MRS. ROSARIO MANALO</p>
+		<p>MR. ALBERTO CASTILLO</p><p>MRS. REMEDIOS CASTILLO</p>
+		<p>MR. BENJAMIN TOLENTINO</p><p>MRS. JOSEFINA TOLENTINO</p>
+		<p>MR. DOMINGO SALAZAR</p><p>MRS. NATIVIDAD SALAZAR</p>
+		<p>MR. ERNESTO VILLAREAL</p><p>MRS. LUZVIMINDA VILLAREAL</p>
+		<p>MR. ROLANDO AGUINALDO</p><p>MRS. ESTRELLA AGUINALDO</p>
+		<p>MR. GREGORIO PADILLA</p><p>MRS. MILAGROS PADILLA</p>
+		<p>MR. COTTON DELA ROSA</p><p>MRS. SARAH D. ROSA</p>
+        <h4 class="span2" style="text-align:center;margin-top:1svh">Secondary Sponsors</h4>
+        <div><h4 style="color:#fff">Candle</h4><p>VICENTE OCAMPO</p><p>BEATRIZ OCAMPO</p></div>
+        <div><h4 style="color:#fff">Veil</h4><p>TEODORO LACSON</p><p>AMPARO LACSON</p></div>
+        <div class="span2"><h4 style="color:#fff">Cord</h4><p>RODRIGO EVANGELISTA · PERLA EVANGELISTA</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Gift Registry" data-bg="https://eventnest.ph/assets/images/blog/philippines-honeymoon-guide-best-islands-resorts-costs-and-7-14-day-itineraries1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(36px,6.8svh,56px)">Monetary Gift Note</h2>
+      <p class="kick">With Warm Heart &amp; Deep Gratitude</p>
+      <div class="card" style="font-size:clamp(12px,2svh,16px)"><p style="font-family:'Cormorant Garamond';font-style:italic;font-size:clamp(15px,2.5svh,20px);line-height:1.5">Your presence on our wedding day is the greatest gift of all. However, should you wish to honor us with a gift, a monetary blessing towards building our new home and future together would be deeply appreciated.</p></div>
+      <p class="kick">Digital Gift QR Code</p>
+      <div style="background:#fff;padding:7px;border:1px solid var(--accent);width:clamp(92px,15svh,130px);aspect-ratio:1"><svg viewBox="0 0 100 100" fill="#2b2118" style="width:100%;height:100%"><rect x="5" y="5" width="30" height="30" fill="none" stroke="#2b2118" stroke-width="4"/><rect x="13" y="13" width="14" height="14"/><rect x="65" y="5" width="30" height="30" fill="none" stroke="#2b2118" stroke-width="4"/><rect x="73" y="13" width="14" height="14"/><rect x="5" y="65" width="30" height="30" fill="none" stroke="#2b2118" stroke-width="4"/><rect x="13" y="73" width="14" height="14"/><rect x="42" y="10" width="10" height="10"/><rect x="42" y="42" width="16" height="16"/><rect x="65" y="42" width="10" height="20"/><rect x="42" y="70" width="20" height="10"/><rect x="70" y="70" width="15" height="15"/></svg></div>
+      <div class="ent"><div><h4>GCash / Maya</h4><p>09XX-XXX-XXXX</p></div><div><h4>Account Name</h4><p>RICHARD A. LOPEZ</p></div></div>
+    </div>
+  </article>
+
+  <article class="pg" data-title="RSVP" data-bg="https://eventnest.ph/assets/images/blog/hiring-a-wedding-mobile-bar-in-the-philippines1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">RSVP</h2>
+      <p class="kick">Boarding Clearance · Official RSVP</p>
+      <p class="kick">Kindly reply on or before November 15, 2026</p>
+      <form class="card frm" onsubmit="submitRSVP(event)">
+        <label>Full Name *<input type="text" name="entry.1258977946" autocomplete="name" required maxlength="120" placeholder="Enter your full name"></label>
+        <label>Contact Number *<input type="tel" name="entry.1743091270" autocomplete="tel" required maxlength="30" placeholder="09XXXXXXXXX"></label>
+        <label>Email Address *<input type="email" name="entry.1190084013" autocomplete="email" required maxlength="160" placeholder="you@email.com"></label>
+        <label class="opt"><input type="radio" name="entry.588706442" value="Yes, I'll be there!" required> Yes, I’ll be there!</label>
+        <label class="opt"><input type="radio" name="entry.588706442" value="No, I can't make it"> No, I can’t make it</label>
+        <label>No. of Guests *<input type="number" name="entry.1843798017" min="1" max="20" step="1" value="1" required></label>
+        <label>Message for the Couple (optional)<textarea name="entry.492096606" maxlength="500" placeholder="Leave a little note for Richard &amp; Lucy…"></textarea></label>
+        <p id="rsvpFeedback" style="display:none;color:#8c1d2c;font-size:12px;text-align:center"></p>
+        <button type="submit"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i><span>SEND MY RSVP</span></button>
+      </form>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Gratitude &amp; Gallery"  style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7svh,58px)">With All Our Love</h2>
+      <p class="serif-i" style="max-width:32em">As we step into this sacred covenant of marriage, having your presence, love, and prayers is the greatest treasure. Thank you for walking alongside us as we begin our forever.</p>
+      <p class="script" style="font-size:clamp(28px,5svh,40px);color:var(--accent2)">— Richard &amp; Lucy —</p>
+      <div class="gal" id="gal">
+        <img loading="lazy" src="https://eventnest.ph/assets/images/blog/choosing-a-wedding-ceremony-venue-in-the-philippines1.avif" alt="Richard and Lucy photo 1">
+        <img loading="lazy" src="https://eventnest.ph/assets/images/blog/choosing-your-wedding-gown-in-the-philippines-from-traditional-to-modern-filipina-bridal-looks1.avif" alt="Richard and Lucy photo 2">
+        <img loading="lazy" src="https://eventnest.ph/assets/images/blog/the-complete-guide-to-creating-a-wedding-website-for-your-philippine-wedding1.avif" alt="Richard and Lucy photo 3">
+        <img loading="lazy" src="https://eventnest.ph/assets/images/blog/how-to-plan-the-perfect-marriage-proposal-in-the-philippines-the-complete-guide1.avif" alt="Richard and Lucy photo 4">
+        <img loading="lazy" src="https://eventnest.ph/assets/images/blog/the-complete-guide-to-judge-wedding-requirements-in-the-philippines1.avif" alt="Richard and Lucy photo 5">
+      </div>
+      <p class="kick">Tap a photo to view fullscreen</p>
+    </div>
+  </article>
+
+  <article class="pg" data-title="A Moment to Remember" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <h2 class="script" style="font-size:clamp(38px,7.4svh,60px)">A Moment to Remember</h2>
+      <p class="kick">Prenup / Proposal Video</p>
+      <div class="vid"><iframe title="Prenup and proposal video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <p class="serif-i">A little glimpse into our love story. Our favorite moments, captured forever.</p>
+    </div>
+  </article>
+
+  <article class="pg" data-title="Thank You" data-bg="https://eventnest.ph/assets/images/blog/hiring-a-wedding-florist-and-event-stylist-in-the-philippines1.avif" style="--tint:linear-gradient(180deg,color-mix(in srgb,var(--Ibabawlarawan) 62%,transparent),color-mix(in srgb,var(--main) 42%,transparent) 45%,color-mix(in srgb,var(--Ibabawlarawan) 88%,transparent))">
+    <div class="pg-in">
+      <p class="script" style="font-size:clamp(44px,9svh,72px);color:#ffe3a3">Save the</p>
+      <h1 style="font:700 clamp(40px,8svh,64px) Cinzel,serif;letter-spacing:.2em;color:#fff">DATE</h1>
+      <div class="rule"></div><p class="kick">Lopez – Gomez Nuptials</p><p class="kick">12.19.26 · La Trinidad, Benguet</p>
+      <h2 class="script" style="font-size:clamp(34px,6.6svh,54px)">With love, Richard &amp; Lucy</h2>
+    </div>
+  </article>
+</main>
+
+<script>
+/* =====================================================
+   INTERACTIONS ONLY — page navigation, gallery and sizing.
+   Edit wedding wording, names, photos and page details in HTML above.
+===================================================== */
+(function () {
+  const pages = Array.from(document.querySelectorAll('#invitation-pages .pg'));
+  if (!pages.length) return;
+
+  // Reads the image path written in each page's data-bg attribute.
+  // Example: data-bg="images/01-invitation.jpg"
+  function setPageBackground(page) {
+    if (!page || !page.dataset.bg) return;
+    page.style.setProperty('--bg', `url("${page.dataset.bg}")`);
+  }
+
+  // Photo lightbox
+  const gallery = document.getElementById('gal');
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lbx';
+  lightbox.innerHTML = '<button class="lbx-close" style="top:16px;right:16px" id="lx" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><button class="lbx-prev" style="left:10px" id="lp" type="button" aria-label="Previous photo"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><img alt="Wedding photo"><button class="lbx-next" style="right:10px" id="ln" type="button" aria-label="Next photo"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+  document.body.appendChild(lightbox);
+  const photos = gallery ? Array.from(gallery.querySelectorAll('img')) : [];
+  let photoIndex = 0;
+  const lightboxImage = lightbox.querySelector('img');
+
+  function showPhoto(index) {
+    if (!photos.length) return;
+    photoIndex = (index + photos.length) % photos.length;
+    lightboxImage.src = photos[photoIndex].src;
+    lightboxImage.alt = photos[photoIndex].alt;
+    lightbox.classList.add('open');
+  }
+
+  if (gallery) gallery.addEventListener('click', event => {
+    const image = event.target.closest('img');
+    if (image) showPhoto(photos.indexOf(image));
+  });
+  lightbox.querySelector('#lx').onclick = () => lightbox.classList.remove('open');
+  lightbox.querySelector('#lp').onclick = () => showPhoto(photoIndex - 1);
+  lightbox.querySelector('#ln').onclick = () => showPhoto(photoIndex + 1);
+
+  // Page navigation
+  const nav = document.createElement('nav');
+  nav.className = 'nav3';
+  nav.setAttribute('aria-label', 'Invitation navigation');
+  nav.innerHTML = '<button id="pv" type="button" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button class="mus" type="button" aria-label="Toggle music" onclick="togglePlayMusic()"><i id="player-play-icon" class="fa-solid fa-play" aria-hidden="true"></i></button><div class="lb"><span id="pn"></span><br><span id="pc"></span></div><button id="nx" type="button" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+  document.body.appendChild(nav);
+
+  const progress = document.createElement('div');
+  progress.className = 'prog3';
+  progress.innerHTML = '<span></span>';
+  document.body.appendChild(progress);
+
+  let currentPage = 0;
+  function fitPage() {
+    const page = pages[currentPage];
+    if (!page) return;
+    const content = page.querySelector('.pg-in');
+    content.style.transform = 'none';
+    // RSVP remains at natural size so fields stay comfortable to tap and type in.
+    if (page.dataset.title === 'RSVP') {
+      content.style.transform = 'none';
+      return;
+    }
+    const height = page.clientHeight - parseFloat(getComputedStyle(page).paddingTop) - parseFloat(getComputedStyle(page).paddingBottom);
+    const width = page.clientWidth - 32;
+    const scale = Math.min(1, height / content.offsetHeight, width / content.offsetWidth);
+    content.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+  }
+
+  function showPage(index) {
+    currentPage = Math.max(0, Math.min(pages.length - 1, index));
+    pages.forEach((page, i) => page.classList.toggle('on', i === currentPage));
+    setPageBackground(pages[currentPage]);
+    setPageBackground(pages[currentPage + 1]);
+    nav.querySelector('#pn').textContent = pages[currentPage].dataset.title;
+    nav.querySelector('#pc').textContent = `${currentPage + 1} / ${pages.length}`;
+    nav.querySelector('#pv').disabled = currentPage === 0;
+    nav.querySelector('#nx').disabled = currentPage === pages.length - 1;
+    progress.firstChild.style.width = `${(currentPage + 1) / pages.length * 100}%`;
+    requestAnimationFrame(fitPage);
+  }
+
+  nav.querySelector('#pv').onclick = () => showPage(currentPage - 1);
+  nav.querySelector('#nx').onclick = () => showPage(currentPage + 1);
+  document.addEventListener('keydown', event => {
+    const typing = event.target.closest('input,textarea,select');
+    if (!typing && event.key === 'ArrowRight') showPage(currentPage + 1);
+    if (!typing && event.key === 'ArrowLeft') showPage(currentPage - 1);
+    if (event.key === 'Escape') lightbox.classList.remove('open');
+  });
+
+  let touchStartX = null;
+  document.addEventListener('touchstart', event => {
+    touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', event => {
+    if (touchStartX === null || lightbox.classList.contains('open')) return;
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(distance) > 60 && !event.target.closest('iframe,input,textarea,select,button,label,form')) {
+      showPage(currentPage + (distance < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    fitPage();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      pages.forEach(page => delete page.dataset.backgroundSize);
+      setPageBackground(pages[currentPage]);
+      setPageBackground(pages[currentPage + 1]);
+    }, 250);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPage);
+
+  showPage(0);
+  })();
+</script>
+
+<script>
+/* ENVELOPE BACKGROUND — palitan ang filename kung gusto mong ibang picture. */
+(function(){
+  const o=document.getElementById('envelope-overlay');
+  if(!o)return;
+  o.style.setProperty('--bg', 'url("https://eventnest.ph/assets/images/blog/wedding-food-carts-and-grazing-tables-for-your-filipino-wedding-reception1.avif")');
+})();
+</script>
+<script id="premium-3d-js">
+/* Premium 3D: pointer parallax + hover/touch tilt. Resets to flat (sharp text) when idle. */
+(function(){
+  const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0,px=.5,py=.22;
+  const paint=()=>{raf=0;root.style.setProperty('--mx',(px-.5).toFixed(3));root.style.setProperty('--my',(py-.5).toFixed(3));root.style.setProperty('--lx',(px*100).toFixed(1)+'%');root.style.setProperty('--ly',(py*100).toFixed(1)+'%')};
+  addEventListener('pointermove',e=>{px=e.clientX/innerWidth;py=e.clientY/innerHeight;if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
+  if(reduce)return;
+  const ov=document.getElementById('envelope-overlay'),st=document.getElementById('envelope-stage');
+  if(ov&&st){
+    ov.addEventListener('pointermove',e=>{
+      if(st.classList.contains('is-opening')){st.style.rotate='';return}
+      const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5,m=Math.hypot(x,y);
+      if(m>.01)st.style.rotate=`${-y} ${x} 0 ${(Math.min(1,m*2)*11).toFixed(2)}deg`;
+    },{passive:true});
+    ov.addEventListener('pointerleave',()=>{st.style.rotate=''});
+  }
+  const SEL='.card:not(.frm),.cd>div,.vid,.gal img,.sw i';let cur=null;
+  const clear=el=>{if(el){el.style.transform='';el.classList.remove('tilting')}};
+  document.addEventListener('pointermove',e=>{
+    const el=e.target.closest?e.target.closest(SEL):null;
+    if(cur&&cur!==el){clear(cur);cur=null}
+    if(!el)return;cur=el;
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,
+          max=el.matches('.card')?4:el.matches('.sw i')?14:9;
+    el.style.transform=`perspective(900px) rotateX(${(-y*2*max).toFixed(2)}deg) rotateY(${(x*2*max).toFixed(2)}deg)`;
+    el.style.setProperty('--sx',((x+.5)*100).toFixed(1)+'%');el.style.setProperty('--sy',((y+.5)*100).toFixed(1)+'%');
+    el.classList.add('tilting');
+  },{passive:true});
+  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clear(cur);cur=null},{passive:true}));
+  root.addEventListener('pointerleave',()=>{clear(cur);cur=null});
+})();
+
+// ================= COPY PROTECTION =================
+    (function () {
+      const isField = (el) => el && el.closest && el.closest('input, textarea, select');
+      const block = (e) => { if (!isField(e.target)) e.preventDefault(); };
+
+      // Block copy, cut, right-click menu, text selection start, and dragging
+      ['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach((evt) =>
+        document.addEventListener(evt, block)
+      );
+
+      // Block copy/cut even from form fields' content leaking out via the clipboard
+      document.addEventListener('copy', (e) => {
+        if (e.clipboardData) e.clipboardData.setData('text/plain', '');
+        e.preventDefault();
+      });
+
+      // Block common shortcuts: Ctrl/Cmd + C, X, A, U, S, P and F12 / DevTools combos
+      document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        const inField = isField(e.target);
+
+        if (mod && ['c', 'x', 'a'].includes(key) && !inField) return e.preventDefault();
+        if (mod && ['u', 's', 'p'].includes(key)) return e.preventDefault();
+        if (e.key === 'F12') return e.preventDefault();
+        if (mod && e.shiftKey && ['i', 'j', 'c'].includes(key)) return e.preventDefault();
+      });
+
+      // Clear any selection that somehow appears outside form fields
+      document.addEventListener('mouseup', () => {
+        const active = document.activeElement;
+        if (!isField(active)) {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount) sel.removeAllRanges();
+        }
+      });
+    })();
+	
+	
+	// 2026 — Taon (Year)
+  // 11 — Buwan (Month), pero 0-based sa JavaScript (0 = January, 1 = February, ..., 11 = December). Kaya 11 ay December.
+  // 1 — Araw ng buwan (Day): ika-1.
+  // 23 — Oras sa 24-hour format (Hours): 23 ay 11:00 PM (0 = 12:00 AM midnight, 12 = 12:00 PM noon).
+  // 59 — Minuto (Minutes): 59.
+  var targetDate_exp = new Date(2027, 2, 7, 23, 59);
+  var currentDate_exp = new Date();
+
+  if (currentDate_exp.getTime() >= targetDate_exp.getTime()) {
+    document.body.innerHTML = '<div class="expired-box">' +
+                            '<h1>This page is no longer available.</h1>' +
+                            '<p>Please contact Tagle&amp;Co to extend.</p>' +
+                          '</div>';
+  }
+
+</script>
+</body>
+</html>
