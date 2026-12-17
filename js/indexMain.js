@@ -20,8 +20,8 @@ const demoLists = {
   // pangalan ng page (url.html) at ng picture (images/url.webp).
   celebration: [
     { name: 'Baby Girl 1st birthday',type: 'Birthday', category: '1st birthday', url: 'enchanted-first-birthday-fairytale.html', image: 'fairy1_tumb'},
-    { name: 'Debut (18th Birthday)', type: 'Birthday', category: 'birthday', url: 'debut' },
-    { name: 'Milestone Birthday',   type: 'Birthday', category: 'birthday', url: 'bday-adult' },
+    { name: 'Baby Boy 1st birthday', type: 'Birthday', category: '1st birthday', url: '1st-birthday-Roblox.html', image:'rob1_tumb' },
+    { name: 'Milestone Birthday',   type: 'Birthday', category: '50th birthday', url: '50th-birthday-sample1.html', image:'50th-birthday-sample1_tumb'},
     { name: 'Baptism / Christening', type: 'Baptism', category: 'other',   url: 'baptism' }
   ]
 };
