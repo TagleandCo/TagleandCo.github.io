@@ -19,10 +19,10 @@ const demoLists = {
   // Magdagdag ng design: isang linya lang dito. Dapat magkapareho ang
   // pangalan ng page (url.html) at ng picture (images/url.webp).
   celebration: [
-    { name: 'Baby Girl 1st birthday',type: 'Birthday', category: '1st birthday', url: 'enchanted-first-birthday-fairytale.html', image: 'fairy1_tumb'},
-    { name: 'Baby Boy 1st birthday', type: 'Birthday', category: '1st birthday', url: '1st-birthday-Roblox.html', image:'rob1_tumb' },
-    { name: 'Milestone Birthday',   type: 'Birthday', category: '50th birthday', url: '50th-birthday-sample1.html', image:'50th-birthday-sample1_tumb'},
-    { name: 'Baptism / Christening', type: 'Baptism', category: 'other',   url: 'baptism' }
+    { name: 'Baby Girl 1st birthday',type: 'Birthday', category: '1st birthday', url: 'enchanted-first-birthday-fairytale', image: 'fairy1_tumb'},
+    { name: 'Baby Boy 1st birthday', type: 'Birthday', category: '1st birthday', url: '1st-birthday-Roblox', image:'rob1_tumb' },
+    { name: 'Debut 18th birthday', type: 'Birthday', category: '18th birthday',   url: '18th-birthday-sample1', image:'18th-birthday-sample1_tumb'},
+    { name: 'Milestone Birthday',   type: 'Birthday', category: '50th birthday', url: '50th-birthday-sample1', image:'50th-birthday-sample1_tumb'}
   ]
 };
 
